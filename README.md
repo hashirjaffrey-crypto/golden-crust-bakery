@@ -29,3 +29,14 @@ added order_value.
 The rules score is perfect because they target the same patterns that were planted.
 Real orders will be harder. Thresholds should be checked with the bakery and real data.
 The `odd_type` column is only for evaluation; rules and model do not use it.
+
+## Exploratory analysis
+Notebook: [notebooks/exploration.ipynb](notebooks/exploration.ipynb)
+
+1. When do orders come in?
+2. What do order values look like?
+3. Which delivery areas are busiest?
+4. How do refunds and delivery times vary?
+
+Added columns: delivery_area (based on distance), delivery_minutes and refunded (all synthetic).
+The data was built with higher refund chances for planted odd orders.

@@ -37,6 +37,15 @@ for n, i in enumerate(rng.choice(len(df), 120, replace=False)):
     else:
         df.loc[i, "distance_km"] = round(float(rng.uniform(40, 90)), 1)
 
+# Delivery area, delivery time and refunds (separate seed keeps other columns unchanged)
+rng2 = np.random.default_rng(7)
+d = df["distance_km"]
+df["delivery_area"] = np.select([d <= 4, d <= 8, d <= 12, d <= 15],
+                                ["Central", "North", "East", "West"], default="Outside area")
+df["delivery_minutes"] = (12 + 2.5 * d + rng2.normal(0, 5, len(df))).clip(8).round().astype(int)
+chance = np.where(df["odd_type"] == "none", 0.03, 0.25)
+df["refunded"] = np.where(rng2.random(len(df)) < chance, "Yes", "No")
+
 # Add mess to clean later: blanks, untidy text, duplicates
 df.loc[rng.choice(len(df), 40, replace=False), "distance_km"] = np.nan
 messy = rng.choice(len(df), 60, replace=False)
